@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pingo · Know who paid, where your money went, and what is due</title>
+  <meta name="description" content="Pingo reads your bank alerts, asks who each payment was for, splits bills with friends, reminds them on WhatsApp with the receipt, tracks bills and shows your money in and out, in any currency. Your records stay on your phone.">
+  <meta name="theme-color" content="#EEF2F8">
+  <meta property="og:title" content="Pingo · Know who paid">
+  <meta property="og:description" content="Bank alerts, split bills, WhatsApp reminders, bills, any currency and a clear money in / out view. Your records stay on your phone.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/icon-256.png">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<!-- Icons (Lucide, the same set the app uses) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-bellring" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M4 2C2.8 3 2 4.5 2 6"/><path d="M22 6c0-1.5-.8-3-2-4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21 12c.55 0 1-.45.95-1A10 10 0 0 0 13 2.05c-.55-.05-1 .4-1 .95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M3 22h12"/><path d="M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="7" rx="2"/><path d="m17 2-5 5-5-5"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-chevl" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevr" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M4 2.8v18.4c0 .5.5.8.9.6l10.4-9.4L4.9 2.2c-.4-.2-.9.1-.9.6Zm12.7 8.2 2.9-2.6-11-6.3 8.1 8.9Zm0 2-8.1 8.9 11-6.3-2.9-2.6Zm4.4-2.1-2.6-1.5-3 2.6 3 2.6 2.6-1.5c.9-.5.9-1.7 0-2.2Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.33 2q2 0 3.87-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.53"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+</svg>
+
+<div class="page-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/icon-256.png" alt="" width="38" height="38">Pingo</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#journey" class="hide-sm">How it works</a>
+      <a href="#features" class="hide-sm">Features</a>
+      <a href="#currency" class="hide-sm">Currencies</a>
+      <a href="#privacy" class="hide-sm">Privacy</a>
+      <a href="#faq" class="hide-sm">FAQ</a>
+    </nav>
+    <button class="theme-btn" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="ico moon"><use href="#i-moon"/></svg><svg class="ico sun"><use href="#i-sun"/></svg></button>
+    <a class="btn btn-black" href="https://play.google.com/store/apps/details?id=app.pingo.money">Get the app</a>
+  </div>
+  <i class="progress" id="progress"></i>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <a class="pill-new rise" href="#currency"><b>New v0.8</b>Spend in any currency, counted at today's rate</a>
+        <h1><span class="w" style="animation-delay:.05s">Know</span> <span class="w grad-text" style="animation-delay:.15s">who</span> <span class="w grad-text" style="animation-delay:.25s">paid.</span><br><span class="w" style="animation-delay:.4s">Every</span> <span class="w" style="animation-delay:.5s">payment.</span></h1>
+        <p class="lead rise d2">Pingo reads your bank alerts, asks who each payment was for, splits bills with friends and reminds them on WhatsApp. Your money in and out finally matches your bank, and your records stay on your phone.</p>
+        <div class="actions rise d3">
+          <a class="btn btn-black btn-play" href="https://play.google.com/store/apps/details?id=app.pingo.money"><svg class="ico"><use href="#i-play"/></svg><span><small>Get it on</small>Google Play</span></a>
+          <a class="btn btn-soft" href="#journey">See how it works<svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+        <ul class="trust rise d3">
+          <li>Free on Google Play</li><li>Works with your bank's alerts</li><li>Records stay on your phone</li><li>Fingerprint lock</li>
+        </ul>
+      </div>
+
+      <div class="stage">
+        <div class="chip c1" aria-hidden="true"><span class="lab c-food"><img src="assets/labels/food.svg" alt=""></span><span><b class="out-t">−$60.00</b><small>Olive Garden · Me</small></span></div>
+        <div class="chip c2" aria-hidden="true"><span class="lab c-salary"><img src="assets/labels/salary.svg" alt=""></span><span><b class="in-t">+$3,200.00</b><small>Salary · money in</small></span></div>
+        <div class="chip c3" aria-hidden="true"><span class="lab c-payback"><img src="assets/labels/payback.svg" alt=""></span><span><b class="in-t">+$22.50</b><small>Mike paid you back</small></span></div>
+
+        <div class="phone tilt" id="heroPhone" role="img" aria-label="Pingo Home: money left this month, money in and out, and a chart. Bank alerts arrive and the balance changes.">
+          <i class="glare"></i>
+          <div class="scr">
+            <div class="notif" id="heroNotif">
+              <div class="app"><img src="assets/icon-256.png" alt="">Pingo · now</div>
+              <div class="t" id="heroNotifT">$60.00 at Olive Garden</div>
+              <div class="sub" id="heroNotifS">Who was this for?</div>
+              <div class="acts" id="heroActs"><span>Me</span><span>Friend</span><span>Split</span></div>
+            </div>
+            <div class="sb"><span>9:41</span><span class="bat"></span></div>
+            <div class="body">
+              <div class="row">
+                <div class="grow"><div class="sub">Good evening</div><div class="ttl" style="font-size:17px;font-weight:850">Pingo</div></div>
+                <span class="rbtn"><svg class="ico"><use href="#i-bell"/></svg><span class="dot">2</span></span>
+              </div>
+              <div class="night" id="heroCard">
+                <div class="row"><span class="cap grow">DECEMBER · LEFT</span><span class="eye"><svg class="ico"><use href="#i-eye"/></svg></span></div>
+                <div class="big" id="heroBal" style="margin:6px 0 2px">$2,486.40</div>
+                <div class="line">Money in minus money out, like your bank</div>
+                <div class="row" style="margin-top:10px;gap:6px">
+                  <span class="pn i"><svg class="ico"><use href="#i-down"/></svg><span id="heroIn">$4,200.00</span></span>
+                  <span class="pn o"><svg class="ico"><use href="#i-up"/></svg><span id="heroOut">$1,713.60</span></span>
+                </div>
+              </div>
+              <div class="card chart">
+                <div class="row"><span class="ttl grow">Money in vs out</span><span class="sub">December</span></div>
+                <svg viewBox="0 0 260 92" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="gIn" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22C55E" stop-opacity=".22"/><stop offset="1" stop-color="#22C55E" stop-opacity="0"/></linearGradient></defs>
+                  <line x1="0" x2="260" y1="88" y2="88" stroke="currentColor" stroke-opacity=".12"/>
+                  <path d="M0 80 L40 78 L40 30 L100 28 L150 27 L200 26 L260 25 L260 92 L0 92Z" fill="url(#gIn)"/>
+                  <path class="ln i draw" style="--len:330" d="M0 80 L40 78 L40 30 L100 28 L150 27 L200 26 L260 25"/>
+                  <path class="ln o draw" style="--len:300" d="M0 86 C30 84 50 80 70 74 S110 66 130 62 S170 52 190 50 S230 44 260 40"/>
+                </svg>
+                <div class="legend"><span><i style="background:var(--in)"></i>In</span><span><i style="background:#E2557A"></i>Out</span></div>
+              </div>
+              <div class="card">
+                <div class="row">
+                  <span class="lab c-entertainment"><img src="assets/labels/entertainment.svg" alt=""></span>
+                  <div class="grow"><div class="ttl">Netflix</div><div class="sub">Due in 2 days</div></div>
+                  <span class="amt">$15.49</span>
+                </div>
+              </div>
+            </div>
+            <div class="tabbar" aria-hidden="true">
+              <span class="on"><svg class="ico"><use href="#i-house"/></svg>Home</span>
+              <span><svg class="ico"><use href="#i-receipt"/></svg>Records</span>
+              <span class="plus"><i><svg class="ico"><use href="#i-plus"/></svg></i></span>
+              <span><svg class="ico"><use href="#i-users"/></svg>Friends</span>
+              <span><svg class="ico"><use href="#i-dots"/></svg>More</span>
+              <span class="bub" style="--i:0"><i><svg class="ico on"><use href="#i-house"/></svg></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ BANKS ============ -->
+  <div class="banks">
+    <p>Works with most banks and wallets that send money alerts</p>
+    <div class="marquee" aria-hidden="true"><div class="run">
+      <span>Chase</span><span>Bank of America</span><span>Wells Fargo</span><span>Monzo</span><span>Revolut</span><span>HSBC</span><span>Barclays</span><span>SBI YONO</span><span>HDFC</span><span>CommBank</span><span>GCash</span><span>Meezan</span><span>Emirates NBD</span><span>Nubank</span><span>DBS</span><span>Maybank</span>
+      <span>Chase</span><span>Bank of America</span><span>Wells Fargo</span><span>Monzo</span><span>Revolut</span><span>HSBC</span><span>Barclays</span><span>SBI YONO</span><span>HDFC</span><span>CommBank</span><span>GCash</span><span>Meezan</span><span>Emirates NBD</span><span>Nubank</span><span>DBS</span><span>Maybank</span>
+    </div></div>
+  </div>
+
+  <!-- ============ JOURNEY ============ -->
+  <section id="journey">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="kicker">Your first week with Pingo</span>
+        <h2>From install to <span class="grad-text">paid back</span></h2>
+        <p>Scroll through the whole journey: what you do, and what Pingo does for you. It takes about a minute to set up.</p>
+      </div>
+      <div class="journey">
+        <div class="steps-col">
+          <div class="rail"><i id="rail"></i></div>
+          <div class="jstep" data-s="0"><span class="num">1</span><h3>Install and open Pingo</h3><p>Get it free from Google Play and open it. There is nothing to fill in: no forms, no email, no password to remember.</p><span class="hint"><svg class="ico"><use href="#i-clock"/></svg>Takes about a minute</span></div>
+          <div class="jstep" data-s="1"><span class="num">2</span><h3>Pick where you live</h3><p>Choose your country. Pingo sets your currency and the ways friends pay you back, like Zelle, Venmo, Interac, UPI or a bank transfer.</p><span class="hint"><svg class="ico"><use href="#i-globe"/></svg>16 countries ready, any country works</span></div>
+          <div class="jstep" data-s="2"><span class="num">3</span><h3>Turn on bank alerts</h3><p>Allow notification access once. Pingo only looks at money alerts from your bank. Chats and emails are never read, and one-time codes are ignored.</p><span class="hint"><svg class="ico"><use href="#i-shield"/></svg>Your records stay on your phone</span></div>
+          <div class="jstep" data-s="3"><span class="num">4</span><h3>Pay like you always do</h3><p>Tap your card anywhere. Your bank sends its usual alert, and Pingo turns it into a record and asks one question, right on your lock screen.</p><span class="hint"><svg class="ico"><use href="#i-bellring"/></svg>Answer without opening the app</span></div>
+          <div class="jstep" data-s="4"><span class="num">5</span><h3>Say who it was for</h3><p>Me, a friend, split or a group: one tap. The label (Food, Fuel, Groceries…) is picked for you from the shop, and Pingo remembers it next time.</p><span class="hint"><svg class="ico"><use href="#i-share"/></svg>Split equally or by amount</span></div>
+          <div class="jstep" data-s="5"><span class="num">6</span><h3>Remind with the receipt</h3><p>One tap opens your friend's WhatsApp with a polite message and the bill photo. They don't need Pingo.</p><span class="hint"><svg class="ico"><use href="#i-msg"/></svg>Friendly, direct or firm tone</span></div>
+          <div class="jstep" data-s="6"><span class="num">7</span><h3>Get paid back, automatically</h3><p>When your friend's money lands, Pingo matches it to what they owe and clears it. Not sure who sent it? It asks you, one tap.</p><span class="hint"><svg class="ico"><use href="#i-coins"/></svg>Cash paybacks too, with "Got it"</span></div>
+          <div class="jstep" data-s="7"><span class="num">8</span><h3>See your whole month</h3><p>Money in and out that matches your bank, spending by label, your budget and where the month is heading. Every month, without typing.</p><span class="hint"><svg class="ico"><use href="#i-chart"/></svg>Budget warnings at 80% and 100%</span></div>
+        </div>
+        <div class="jphone-col">
+          <div class="jsticky">
+            <span class="jcount" id="jcount">Step 1 of 8</span>
+            <div class="phone tilt" id="jPhone" role="img" aria-label="The Pingo screen for the current step of the journey.">
+              <i class="glare"></i>
+              <div class="scr">
+                <!-- 1 welcome -->
+                <div class="jscr on" data-s="0">
+                  <div class="sb"><span>9:41</span><span class="bat"></span></div>
+                  <div class="welcome" style="height:calc(100% - 40px)">
+                    <div class="logo-big"><img src="assets/icon-256.png" alt=""></div>
+                    <div class="big">Welcome to Pingo</div>
+                    <div class="sub" style="white-space:normal;font-size:12px">Know who paid, where your money went and what is due.</div>
+                    <div class="pts">
+                      <span><svg class="ico"><use href="#i-check"/></svg>Your records stay on this phone</span>
+                      <span><svg class="ico"><use href="#i-check"/></svg>Works with your bank's alerts</span>
+                      <span><svg class="ico"><use href="#i-check"/></svg>Lock it with your fingerprint</span>
+                    </div>
+                    <div class="savebar" style="position:static;width:100%">Get started</div>
+                  </div>
+                </div>
+                <!-- 2 country -->
+                <div class="jscr" data-s="1">
+                  <div class="sb"><span>9:41</span><span class="bat"></span></div>
+                  <div class="body">
+                    <div class="bh" style="font-size:22px">Where do you live?</div>
+                    <div class="sub" style="white-space:normal">Sets your currency and pay-back options. You can change it later.</div>
+                    <div class="card" style="padding:6px" id="jCountries">
+                      <div class="country"><span class="flag">🇬🇧</span><div class="grow"><div class="ttl">United Kingdom</div><div class="sub">£ GBP · bank transfer</div></div><span class="ck"><svg class="ico"><use href="#i-check"/></svg></span></div>
+                      <div class="country"><span class="flag">🇨🇦</span><div class="grow"><div class="ttl">Canada</div><div class="sub">$ CAD · Interac</div></div><span class="ck"><svg class="ico"><use href="#i-check"/></svg></span></div>
+                      <div class="country"><span class="flag">🇺🇸</span><div class="grow"><div class="ttl">United States</div><div class="sub">$ USD · Zelle, Venmo</div></div><span class="ck"><svg class="ico"><use href="#i-check"/></svg></span></div>
+                      <div class="country"><span class="flag">🇮🇳</span><div class="grow"><div class="ttl">India</div><div class="sub">₹ INR · UPI</div></div><span class="ck"><svg class="ico"><use href="#i-check"/></svg></span></div>
+                      <div class="country"><span class="flag">🇦🇪</span><div class="grow"><div class="ttl">UAE</div><div class="sub">AED · bank transfer</div></div><span class="ck"><svg class="ico"><use href="#i-check"/></svg></span></div>
+                    </div>
+                  </div>
+                  <div class="savebar off" id="jCountrySave">Continue</div>
+                </div>
+                <!-- 3 alerts -->
+                <div class="jscr" data-s="2">
+                  <div class="sb"><span>9:41</span><span class="bat"></span></div>
+                  <div class="body">
+                    <div class="bh" style="font-size:22px">Bank alerts</div>
+                    <div class="card">
+                      <div class="row"><span class="lab c-brand"><svg class="ico"><use href="#i-bellring"/></svg></span><div class="grow"><div class="ttl">Read money alerts</div><div class="sub">Only from your bank and wallets</div></div><span class="switch" id="jSwitch"></span></div>
+                    </div>
+                    <div class="sub" style="font-weight:750;margin-top:4px">Banks found on this phone</div>
+                    <div class="list" id="jBanks">
+                      <div class="item bankrow"><span class="av c-school">CH</span><div class="grow"><div class="ttl">Chase</div><div class="sub">App alerts</div></div><span class="pl pl-in"><svg class="ico"><use href="#i-check"/></svg>On</span></div>
+                      <div class="item bankrow"><span class="av c-out">BA</span><div class="grow"><div class="ttl">Bank of America</div><div class="sub">SMS alerts</div></div><span class="pl pl-in"><svg class="ico"><use href="#i-check"/></svg>On</span></div>
+                      <div class="item bankrow"><span class="av c-fuel">RV</span><div class="grow"><div class="ttl">Revolut</div><div class="sub">App alerts</div></div><span class="pl pl-in"><svg class="ico"><use href="#i-check"/></svg>On</span></div>
+                    </div>
+                    <div class="card bankrow" style="display:flex;gap:8px;align-items:center"><svg class="ico" style="width:16px;height:16px;color:var(--in)"><use href="#i-shield"/></svg><span class="sub" style="white-space:normal">Chats, emails and one-time codes are never read.</span></div>
+                  </div>
+                </div>
+                <!-- 4 lock screen -->
+                <div class="jscr" data-s="3">
+                  <div class="lock">
+                    <div class="sb" style="width:100%;position:absolute;top:0"><span>9:41</span><span class="bat"></span></div>
+                    <div class="clock">6:12</div>
+                    <div class="date">Friday, 12 December</div>
+                    <div class="notif" id="jNotif">
+                      <div class="app"><img src="assets/icon-256.png" alt="">Pingo · now</div>
+                      <div class="t">$84.20 at Whole Foods</div>
+                      <div class="sub">Visa •• 4821 · Who was this for?</div>
+                      <div class="acts" id="jActs"><span>Me</span><span>Friend</span><span>Split</span></div>
+                    </div>
+                    <i class="wave" id="jWave"></i>
+                    <div class="tapcard" id="jCard">VISA •• 4821</div>
+                  </div>
+                </div>
+                <!-- 5 who -->
+                <div class="jscr" data-s="4">
+                  <div class="sb"><span>9:41</span><span class="bat"></span></div>
+                  <div class="body">
+                    <div class="navrow"><span class="rbtn"><svg class="ico"><use href="#i-chevl"/></svg></span><span class="ttl">Who was this for?</span></div>
+                    <div class="who-top">
+                      <span class="lab c-groceries"><img src="assets/labels/groceries.svg" alt=""></span>
+                      <div class="big">$84.20</div>
+                      <div class="sub">Whole Foods · Visa •• 4821 · 6:12 PM</div>
+                    </div>
+                    <div class="choices" id="jChoices">
+                      <span><b class="av">Me</b>Me</span>
+                      <span><b class="av c-food">MK</b>Mike</span>
+                      <span><b class="av c-school"><svg class="ico"><use href="#i-share"/></svg></b>Split</span>
+                      <span><b class="av c-entertainment"><svg class="ico"><use href="#i-users"/></svg></b>Group</span>
+                    </div>
+                    <div class="card splitrow" id="jSplit">
+                      <div class="row"><span class="av">ME</span><span class="ttl grow">You</span><span class="amt">$42.10</span></div>
+                      <div class="row"><span class="av c-food">MK</span><span class="ttl grow">Mike</span><span class="amt">$42.10</span></div>
+                    </div>
+                    <div class="card"><div class="row"><span class="sub grow">Label</span><span class="pl c-groceries"><img src="assets/labels/groceries.svg" alt="">Groceries</span></div></div>
+                  </div>
+                  <span class="tap" id="jTap"></span>
+                  <div class="saved" id="jSaved"><svg class="ico"><use href="#i-check"/></svg>Mike owes you $42.10</div>
+                  <div class="savebar" id="jSave">Save</div>
+                </div>
+                <!-- 6 whatsapp -->
+                <div class="jscr" data-s="5">
+                  <div class="chat">
+                    <div class="wh"><span class="av c-food">MK</span><div class="grow"><div class="ttl">Mike</div><div class="sub">online</div></div></div>
+                    <div class="msgs" id="jChat">
+                      <div class="msg me"><div class="rc">Receipt · Whole Foods · $84.20</div>Hi Mike! Your half of the Whole Foods shop on 12 Dec is $42.10. No rush 🙂<small>6:20 PM ✓✓</small></div>
+                      <div class="typing" id="jTyping"><i></i><i></i><i></i></div>
+                      <div class="msg them">Thanks! Sending now 👍<small>6:24 PM</small></div>
+                      <div class="msg them">Done, $42.10 sent on Zelle<small>6:25 PM</small></div>
+                    </div>
+                  </div>
+                </div>
+                <!-- 7 paid back -->
+                <div class="jscr" data-s="6">
+                  <div class="sb"><span>9:41</span><span class="bat"></span></div>
+                  <div class="body">
+                    <div class="row"><div class="grow"><div class="sub">Good evening</div><div class="ttl" style="font-size:17px;font-weight:850">Pingo</div></div><span class="rbtn"><svg class="ico"><use href="#i-bell"/></svg></span></div>
+                    <div class="night" id="jCard7">
+                      <div class="cap">DECEMBER · LEFT</div>
+                      <div class="big" id="jBal" style="margin:6px 0 2px">$2,402.20</div>
+                      <div class="row" style="gap:6px"><span class="pn i"><svg class="ico"><use href="#i-down"/></svg><span id="jIn">$4,200.00</span></span><span class="pn o"><svg class="ico"><use href="#i-up"/></svg>$1,797.80</span></div>
+                    </div>
+                    <div class="card">
+                      <div class="row"><span class="ttl grow">Friends owe you</span><span class="amt" id="jOwe">$72.10</span></div>
+                      <div class="friendrow"><span class="av c-food">MK</span><div class="grow"><div class="ttl">Mike</div><div class="sub" id="jMikeSub">Owes $42.10 · Whole Foods</div></div><span class="pl pl-out" id="jMikePl">Owes</span></div>
+                      <div class="friendrow"><span class="av c-school">SA</span><div class="grow"><div class="ttl">Sara</div><div class="sub">Owes $30.00 · dinner</div></div><span class="pl pl-out">Owes</span></div>
+                    </div>
+                  </div>
+                  <div class="notif" id="jPaid"><div class="app"><img src="assets/icon-256.png" alt="">Pingo · now</div><div class="t">Mike paid you back $42.10</div><div class="sub">Matched and cleared · Whole Foods</div></div>
+                </div>
+                <!-- 8 month -->
+                <div class="jscr" data-s="7">
+                  <div class="sb"><span>9:41</span><span class="bat"></span></div>
+                  <div class="body">
+                    <div class="bh">Records</div>
+                    <div class="seg" style="--s:1"><span>Records</span><span class="on">Charts</span><span>Budget</span></div>
+                    <div class="card">
+                      <div class="row"><svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="bgc" cx="32" cy="32" r="28"/><circle class="p" id="jRing" cx="32" cy="32" r="28"/></svg><div class="grow"><div class="big" style="font-size:24px" id="jPct">0%</div><div class="sub">of your $2,000 budget · on track</div></div></div>
+                    </div>
+                    <div class="card">
+                      <div class="ttl">In vs out · 6 months</div>
+                      <div class="bars" id="jBars">
+                        <div class="b"><i class="x" data-h="80"></i><i class="y" data-h="52"></i><small>Jul</small></div>
+                        <div class="b"><i class="x" data-h="82"></i><i class="y" data-h="64"></i><small>Aug</small></div>
+                        <div class="b"><i class="x" data-h="80"></i><i class="y" data-h="47"></i><small>Sep</small></div>
+                        <div class="b"><i class="x" data-h="86"></i><i class="y" data-h="58"></i><small>Oct</small></div>
+                        <div class="b"><i class="x" data-h="82"></i><i class="y" data-h="70"></i><small>Nov</small></div>
+                        <div class="b"><i class="x" data-h="88"></i><i class="y" data-h="38"></i><small>Dec</small></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tabbar hide" id="jTabbar" aria-hidden="true">
+                  <span><svg class="ico"><use href="#i-house"/></svg>Home</span>
+                  <span><svg class="ico"><use href="#i-receipt"/></svg>Records</span>
+                  <span class="plus"><i><svg class="ico"><use href="#i-plus"/></svg></i></span>
+                  <span><svg class="ico"><use href="#i-users"/></svg>Friends</span>
+                  <span><svg class="ico"><use href="#i-dots"/></svg>More</span>
+                  <span class="bub" id="jBub" style="--i:0"><i><svg class="ico on" data-t="0"><use href="#i-house"/></svg><svg class="ico" data-t="1"><use href="#i-receipt"/></svg></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVE: money in and out ============ -->
+  <section id="live" style="padding-top:30px">
+    <div class="wrap live">
+      <div class="rv">
+        <span class="kicker">Live, as it happens</span>
+        <h2>Money in. Money out. <span class="grad-text">Always right.</span></h2>
+        <p class="lead">Every alert your bank sends becomes a clean record in a second. Spend, and what's left goes down. Get paid, and it goes up. No typing, no spreadsheets.</p>
+        <div class="balance"><b id="liveBal">$2,486.40</b><span>left this month</span></div>
+        <ul class="ticks">
+          <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Money in and out matches your bank statement.</span></li>
+          <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>When a friend pays you back, it comes off money out, so nothing is counted twice.</span></li>
+        </ul>
+      </div>
+      <div class="ledger rv d1" id="ledger" aria-label="Sample records appearing one by one"></div>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat rv"><b data-count="50" data-suf="+">50+</b><span>bank apps recognised</span></div>
+        <div class="stat rv d1"><b data-count="16">16</b><span>countries ready to go</span></div>
+        <div class="stat rv d2"><b data-count="160" data-suf="+">160+</b><span>currencies at today's rate</span></div>
+        <div class="stat rv d3"><b data-count="1" data-suf=" tap">1 tap</b><span>to remind a friend</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features" style="padding-bottom:30px">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="kicker">What Pingo does</span>
+        <h2>Your money, sorted while you live your life</h2>
+        <p>No typing every payment. Pingo turns the alerts your bank already sends into a clear record of who paid, who owes and where the month went.</p>
+      </div>
+
+      <!-- Records -->
+      <div class="feature">
+        <div class="copy rv">
+          <span class="tag-badge c-school"><svg class="ico"><use href="#i-receipt"/></svg>Records</span>
+          <h2>Every record, the moment it happens</h2>
+          <p>Records shows your month like your bank does: money out, money in and what's left, one day at a time. Each row says who it was for, so shared payments never get lost.</p>
+          <ul class="ticks">
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>A small mark on each record: you, or the friend's initials.</span></li>
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Swipe between months, or open the whole year.</span></li>
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Search any payment by shop, friend, note, label or amount.</span></li>
+          </ul>
+        </div>
+        <div class="shot rv d1">
+          <div class="phone tilt" id="recPhone" role="img" aria-label="Records screen: December with money out, money in and left, and records sliding in.">
+            <i class="glare"></i>
+            <div class="scr">
+              <div class="sb"><span>9:41</span><span class="bat"></span></div>
+              <div class="body">
+                <div class="bh">Records</div>
+                <div class="seg"><span class="on">Records</span><span>Charts</span><span>Budget</span></div>
+                <div class="months"><span>Sep</span><span>Oct</span><span>Nov</span><span class="on">December</span><span>Jan</span></div>
+                <div class="sum">
+                  <span class="out-t"><svg class="ico"><use href="#i-up"/></svg><span id="recOut">$1,713.60</span></span>
+                  <span class="in-t"><svg class="ico"><use href="#i-down"/></svg><span id="recIn">$4,200.00</span></span>
+                  <span>= <span id="recLeft">$2,486.40</span></span>
+                </div>
+                <div class="day"><span>Today</span><span id="recDay" class="out-t">−$12.40</span></div>
+                <div class="list" id="recList">
+                  <div class="item"><span class="lab c-transport"><img src="assets/labels/transport.svg" alt=""><b class="who">ME</b></span><div class="grow"><div class="ttl">Uber</div><div class="sub">Transport · 8:40 AM</div></div><div class="rt"><span class="amt out-t">−$12.40</span><span class="pl">Me</span></div></div>
+                  <div class="item"><span class="lab c-food"><img src="assets/labels/food.svg" alt=""><b class="who f">MK</b></span><div class="grow"><div class="ttl">Pizza night</div><div class="sub">Food · yesterday</div></div><div class="rt"><span class="amt out-t">−$45.00</span><span class="pl c-food">Me + Mike</span></div></div>
+                  <div class="item"><span class="lab c-bills"><img src="assets/labels/bills.svg" alt=""><b class="who">ME</b></span><div class="grow"><div class="ttl">Electricity</div><div class="sub">Bills · 10 Dec</div></div><div class="rt"><span class="amt out-t">−$96.30</span><span class="pl">Me</span></div></div>
+                  <div class="item"><span class="lab c-salary"><img src="assets/labels/salary.svg" alt=""></span><div class="grow"><div class="ttl">Salary</div><div class="sub">Money in · 1 Dec</div></div><div class="rt"><span class="amt in-t">+$4,200.00</span><span class="pl pl-in">In</span></div></div>
+                </div>
+              </div>
+              <div class="tabbar" aria-hidden="true">
+                <span><svg class="ico"><use href="#i-house"/></svg>Home</span>
+                <span class="on"><svg class="ico"><use href="#i-receipt"/></svg>Records</span>
+                <span class="plus"><i><svg class="ico"><use href="#i-plus"/></svg></i></span>
+                <span><svg class="ico"><use href="#i-users"/></svg>Friends</span>
+                <span><svg class="ico"><use href="#i-dots"/></svg>More</span>
+                <span class="bub" style="--i:1"><i><svg class="ico on"><use href="#i-receipt"/></svg></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Split -->
+      <div class="feature flip">
+        <div class="copy rv">
+          <span class="tag-badge c-entertainment"><svg class="ico"><use href="#i-share"/></svg>Split bills</span>
+          <h2>Split any bill in two taps</h2>
+          <p>Dinner, fuel for a road trip, the electricity bill: split it equally or by amount. Pingo shows who has paid and who still owes, with the bill photo right there.</p>
+          <ul class="ticks">
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Equal or custom parts, with you in it or not.</span></li>
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>"Got it" when a friend pays you in cash: their part clears and it counts as money in.</span></li>
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Groups for trips and shared flats, with the fewest payments to settle up.</span></li>
+          </ul>
+        </div>
+        <div class="shot rv d1">
+          <div class="phone tilt" id="splitPhone" role="img" aria-label="A $120 dinner split four ways. Friends pay back one by one.">
+            <i class="glare"></i>
+            <div class="scr">
+              <div class="sb"><span>9:41</span><span class="bat"></span></div>
+              <div class="body">
+                <div class="navrow"><span class="rbtn"><svg class="ico"><use href="#i-chevl"/></svg></span><span class="ttl">Split bill</span></div>
+                <div class="band c-food">
+                  <div class="row">
+                    <span class="pic"><img src="assets/labels/food.svg" alt=""></span>
+                    <div class="grow"><div class="ttl">Dinner at Nobu</div><div class="sub">4 people · equal parts</div></div>
+                    <div class="amt" style="font-size:17px">$120.00</div>
+                  </div>
+                </div>
+                <div class="card" style="display:grid;gap:8px">
+                  <div class="row"><span class="ttl grow">Paid back</span><span class="amt" id="splitPaid">$30.00 of $90.00</span></div>
+                  <div class="prog"><i id="splitBar"></i></div>
+                </div>
+                <div class="list" id="splitList">
+                  <div class="item"><span class="av">ME</span><div class="grow"><div class="ttl">You</div><div class="sub">Your part</div></div><div class="rt"><span class="amt">$30.00</span></div></div>
+                  <div class="item" data-p><span class="av c-food">MK</span><div class="grow"><div class="ttl">Mike</div><div class="sub">Paid you back</div></div><div class="rt"><span class="amt">$30.00</span><span class="pl pl-in">Paid</span></div></div>
+                  <div class="item" data-p><span class="av c-school">SA</span><div class="grow"><div class="ttl">Sara</div><div class="sub">Owes you</div></div><div class="rt"><span class="amt">$30.00</span><span class="pl pl-out">Owes</span></div></div>
+                  <div class="item" data-p><span class="av c-entertainment">JY</span><div class="grow"><div class="ttl">Jay</div><div class="sub">Owes you</div></div><div class="rt"><span class="amt">$30.00</span><span class="pl pl-out">Owes</span></div></div>
+                </div>
+                <div class="row" style="gap:6px"><span class="mini">Remind all</span><span class="mini soft">Share bill</span><span class="mini soft">Got it</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CURRENCY ============ -->
+  <section id="currency" style="padding-top:30px;padding-bottom:30px">
+    <div class="wrap">
+      <div class="feature">
+        <div class="copy rv">
+          <span class="tag-badge c-brand"><svg class="ico"><use href="#i-globe"/></svg>New · any currency</span>
+          <h2>Paid in euros? Counted in <span class="grad-text">your</span> money.</h2>
+          <p>Subscribed to something priced in another currency, or spent on a trip? Pingo converts it at the day's rate and takes it off your balance, so what's left is always right.</p>
+          <ul class="ticks">
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Today's rate is fetched when you open the app, then locked on each record.</span></li>
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Type what your bank really took, and that amount wins.</span></li>
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Prefer your own rate? Set it once in Settings.</span></li>
+          </ul>
+        </div>
+        <div class="shot rv d1">
+          <div class="phone tilt" id="fxPhone" role="img" aria-label="A payment in another currency is converted to dollars at today's rate.">
+            <i class="glare"></i>
+            <div class="scr">
+              <div class="sb"><span>9:41</span><span class="bat"></span></div>
+              <div class="body">
+                <div class="navrow"><span class="rbtn"><svg class="ico"><use href="#i-chevl"/></svg></span><span class="ttl">Record</span></div>
+                <div class="band c-entertainment" id="fxBand">
+                  <div class="row">
+                    <span class="pic"><img id="fxPic" src="assets/labels/entertainment.svg" alt=""></span>
+                    <div class="grow"><div class="ttl nm" id="fxName">Spotify</div><div class="sub" id="fxSub">Subscription · Visa •• 4821</div></div>
+                  </div>
+                  <div class="big" style="margin-top:10px"><span class="flip" id="fxOrig">−€25.00</span></div>
+                </div>
+                <div class="card" style="display:grid;gap:8px">
+                  <div class="row"><svg class="ico" style="width:16px;height:16px;color:var(--brand)"><use href="#i-swap"/></svg><span class="ttl grow">In USD ≈</span><span class="amt out-t" style="font-size:18px"><span class="flip" id="fxHome">−$27.03</span></span></div>
+                  <div class="sub"><span class="flip" id="fxRate">1 € = $1.08 · today's rate</span></div>
+                  <div class="field">What your bank took (optional)</div>
+                  <div class="sub" style="white-space:normal">Banks add a small fee. Type the real amount and it wins.</div>
+                </div>
+                <div class="card"><div class="row"><span class="ttl grow">Left this month</span><span class="amt" id="fxLeft">$2,486.40</span></div></div>
+                <div class="list">
+                  <div class="item"><span class="lab c-travel"><img src="assets/labels/travel.svg" alt=""></span><div class="grow"><div class="ttl">Taxi in Paris</div><div class="sub">€18.00 · 2 Dec</div></div><div class="rt"><span class="amt out-t">−$19.46</span></div></div>
+                  <div class="item"><span class="lab c-mobile"><img src="assets/labels/mobile.svg" alt=""></span><div class="grow"><div class="ttl">App store</div><div class="sub">£4.99 · bank took $6.40</div></div><div class="rt"><span class="amt out-t">−$6.40</span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cash spent -->
+      <div class="feature flip">
+        <div class="copy rv">
+          <span class="tag-badge c-bills"><svg class="ico"><use href="#i-coins"/></svg>Cash, by hand</span>
+          <h2>Cash spent? Two taps, done.</h2>
+          <p>No pop-ups, no fiddly keypad. Type the amount with your phone's own keyboard, tap a label right on the page, and save. Your most used labels come first.</p>
+          <ul class="ticks">
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Money a friend hands you back clears what they owe.</span></li>
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Add a note, a different day or a receipt photo if you like.</span></li>
+          </ul>
+        </div>
+        <div class="shot rv d1">
+          <div class="phone tilt" id="cashPhone" role="img" aria-label="Cash spent screen: the amount is typed and a label is picked.">
+            <i class="glare"></i>
+            <div class="scr">
+              <div class="sb"><span>9:41</span><span class="bat"></span></div>
+              <div class="body">
+                <div class="navrow"><span class="rbtn"><svg class="ico"><use href="#i-chevl"/></svg></span><span class="ttl">Cash spent</span></div>
+                <div class="band c-food" id="cashBox">
+                  <div class="row">
+                    <span class="pic"><img id="cashPic" src="assets/labels/food.svg" alt=""></span>
+                    <div class="grow"><div class="ttl nm" id="cashName">Food</div><div class="big" style="font-size:28px">−$<span id="cashAmt"></span><span class="caret"></span></div></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="ttl" style="margin-bottom:6px">Label</div>
+                  <div class="grid4" id="cashGrid">
+                    <span class="c-food pick" data-l="food" data-n="Food"><b><img src="assets/labels/food.svg" alt=""></b>Food</span>
+                    <span class="c-groceries" data-l="groceries" data-n="Groceries"><b><img src="assets/labels/groceries.svg" alt=""></b>Groceries</span>
+                    <span class="c-transport" data-l="transport" data-n="Transport"><b><img src="assets/labels/transport.svg" alt=""></b>Transport</span>
+                    <span class="c-fuel" data-l="fuel" data-n="Fuel"><b><img src="assets/labels/fuel.svg" alt=""></b>Fuel</span>
+                    <span class="c-shopping" data-l="shopping" data-n="Shopping"><b><img src="assets/labels/shopping.svg" alt=""></b>Shopping</span>
+                    <span class="c-haircut" data-l="haircut" data-n="Haircut"><b><img src="assets/labels/haircut.svg" alt=""></b>Haircut</span>
+                    <span class="c-health" data-l="health" data-n="Health"><b><img src="assets/labels/health.svg" alt=""></b>Health</span>
+                    <span class="c-gifts" data-l="gifts" data-n="Gifts"><b><img src="assets/labels/gifts.svg" alt=""></b>Gifts</span>
+                  </div>
+                  <div class="sub" style="text-align:center;color:var(--brand);font-weight:700;margin-top:6px">Show all labels ⌄</div>
+                </div>
+                <div class="card" style="display:grid;gap:9px">
+                  <div class="row"><span class="grow sub">Note</span><span class="sub" style="color:var(--faint)">Coffee with Sara</span></div>
+                  <div class="row"><span class="grow sub">Date</span><span class="sub" style="color:var(--ink);font-weight:700">Today, 4:20 PM</span></div>
+                  <div class="row"><span class="grow sub">Receipt</span><span class="pl pl-g"><svg class="ico"><use href="#i-image"/></svg>Add photo</span></div>
+                </div>
+              </div>
+              <div class="saved" id="cashSaved"><svg class="ico"><use href="#i-check"/></svg>Saved</div>
+              <div class="savebar off" id="cashSave">Save</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bills -->
+      <div class="feature">
+        <div class="copy rv">
+          <span class="tag-badge c-bills"><svg class="ico"><use href="#i-zap"/></svg>Bills &amp; subscriptions</span>
+          <h2>Never miss a bill again</h2>
+          <p>Add rent, electricity, internet and your subscriptions once. Pingo reminds you before the due date and nudges you if one is late. Tick a bill off in one tap; subscriptions tick themselves off when the charge shows up.</p>
+          <ul class="ticks">
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Monthly or yearly, with a calendar to pick the day.</span></li>
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>See what bills and subscriptions cost you each month.</span></li>
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Overdue bills stand out in red, with reminders 1 and 3 days later.</span></li>
+          </ul>
+        </div>
+        <div class="shot rv d1">
+          <div class="phone tilt" id="billPhone" role="img" aria-label="Bills screen: due soon and paid this month, with rent, internet and subscriptions.">
+            <i class="glare"></i>
+            <div class="scr">
+              <div class="sb"><span>9:41</span><span class="bat"></span></div>
+              <div class="body">
+                <div class="bh">Bills</div>
+                <div class="tiles2">
+                  <div class="tile n"><small>Due in 7 days</small><b data-count="1715.49" data-pre="$" data-dec="2">$1,715.49</b></div>
+                  <div class="tile h"><small>Paid this month</small><b data-count="146.79" data-pre="$" data-dec="2">$146.79</b></div>
+                </div>
+                <div class="btile"><div class="row"><span class="lab c-rent"><img src="assets/labels/rent.svg" alt=""></span><div class="grow"><div class="ttl">Rent</div><div class="sub out-t" style="font-weight:700">Due tomorrow</div></div><span class="amt">$1,650.00</span></div><div class="dleft"><i data-w="92" style="background:var(--out)"></i></div></div>
+                <div class="btile"><div class="row"><span class="lab c-entertainment"><img src="assets/labels/entertainment.svg" alt=""></span><div class="grow"><div class="ttl">Netflix</div><div class="sub">Due in 2 days</div></div><span class="amt">$15.49</span></div><div class="dleft"><i data-w="78" style="background:var(--warn)"></i></div></div>
+                <div class="btile"><div class="row"><span class="lab c-mobile"><img src="assets/labels/mobile.svg" alt=""></span><div class="grow"><div class="ttl">Phone plan</div><div class="sub">Due in 6 days</div></div><span class="amt">$50.00</span></div><div class="dleft"><i data-w="40" style="background:#22C55E"></i></div></div>
+                <div class="btile"><div class="row"><span class="lab c-bills"><img src="assets/labels/bills.svg" alt=""></span><div class="grow"><div class="ttl">Electricity</div><div class="sub in-t" style="font-weight:700">Paid · 10 Dec</div></div><span class="amt">$96.30</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EVERYTHING ELSE ============ -->
+  <section id="more">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="kicker">And there's more</span>
+        <h2>Small things that make a big difference</h2>
+      </div>
+      <div class="grid">
+        <article class="gcard rv"><span class="lab c-travel"><img src="assets/labels/travel.svg" alt=""></span><h3>Groups and trips</h3><p>Make a group for a trip or a shared flat. Pingo works out the fewest payments to settle everyone up.</p></article>
+        <article class="gcard rv d1"><span class="lab c-family"><img src="assets/labels/family.svg" alt=""></span><h3>Who it was for, at a glance</h3><p>Every record shows a small mark: you, or the friend's initials. Shared payments say "Me + Mike".</p></article>
+        <article class="gcard rv d2"><span class="lab c-refund"><img src="assets/labels/refund.svg" alt=""></span><h3>Receipt photos</h3><p>Add a photo to any payment, money in or money you lent. Hidden photo details like location are removed.</p></article>
+        <article class="gcard rv"><span class="lab c-entertainment"><svg class="ico"><use href="#i-file"/></svg></span><h3>PDF statements</h3><p>Send a friend a clean statement of what they owe, or make your own monthly statement.</p></article>
+        <article class="gcard rv d1"><span class="lab c-school"><svg class="ico"><use href="#i-chart"/></svg></span><h3>CSV export</h3><p>Export a month or a whole year to open in Excel or Google Sheets.</p></article>
+        <article class="gcard rv d2"><span class="lab c-payback"><img src="assets/labels/payback.svg" alt=""></span><h3>Money you lend</h3><p>Lent cash by hand? Add it to a friend's page and track every payback, cash or bank.</p></article>
+        <article class="gcard rv"><span class="lab c-gifts"><img src="assets/labels/gifts.svg" alt=""></span><h3>Your own labels</h3><p>Use the built-in labels or make your own with an emoji. Pingo remembers them per shop.</p></article>
+        <article class="gcard rv d1"><span class="lab c-transport"><svg class="ico"><use href="#i-card"/></svg></span><h3>Cards and accounts</h3><p>Keep each card and bank account apart, and filter Records by any of them.</p></article>
+        <article class="gcard rv d2"><span class="lab c-haircut"><svg class="ico"><use href="#i-search"/></svg></span><h3>Search everything</h3><p>Find any payment by shop, friend, note, label or amount in seconds.</p></article>
+        <article class="gcard rv"><span class="lab c-mobile"><img src="assets/labels/mobile.svg" alt=""></span><h3>Home screen widget</h3><p>See what friends owe you without opening the app. The amount stays hidden unless you turn it on.</p></article>
+        <article class="gcard rv d1"><span class="lab c-health"><svg class="ico"><use href="#i-lock"/></svg></span><h3>Fingerprint lock</h3><p>Lock Pingo with your fingerprint or face. Screenshots and previews are blocked by default.</p></article>
+        <article class="gcard rv d2"><span class="lab c-fuel"><svg class="ico"><use href="#i-moon"/></svg></span><h3>Light and dark</h3><p>A calm light look and a soft dark one. Pingo follows your phone or your choice, just like this page.</p></article>
+        <article class="gcard rv"><span class="lab c-insurance"><svg class="ico"><use href="#i-shield"/></svg></span><h3>Safe from fake alerts</h3><p>A fake "money received" SMS can never mark a friend as paid. Only your bank's own number or app counts.</p></article>
+        <article class="gcard rv d1"><span class="lab c-bills"><svg class="ico"><use href="#i-lock"/></svg></span><h3>OTPs stay private</h3><p>One-time codes and PINs are ignored and never kept, even when the message doesn't say "OTP".</p></article>
+        <article class="gcard rv d2"><span class="lab c-salary"><svg class="ico"><use href="#i-bellring"/></svg></span><h3>Payday reminder</h3><p>On payday and the day before your card bill, Pingo reminds you who still owes you, so you can collect.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRIVACY ============ -->
+  <section id="privacy" style="padding-top:20px">
+    <div class="wrap">
+      <div class="nightblock rv">
+        <div>
+          <span class="kicker">Private by design</span>
+          <h2>Your money stays on your phone</h2>
+          <p>Pingo has no server of its own. Your records never leave your phone unless you share them yourself.</p>
+          <ul class="ticks">
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Nothing to sign up for: open it and start. No email or phone number asked.</span></li>
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Records encrypted on your phone; the key stays in its secure keystore.</span></li>
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>The full alert text is never saved, and one-time codes and PINs are ignored.</span></li>
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>A fake "money received" SMS can never mark a friend as paid.</span></li>
+            <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Free with small Google ads. Your money records are never shared.</span></li>
+          </ul>
+          <p style="margin-top:24px"><a class="btn btn-white" href="privacy.html">Read the privacy policy</a></p>
+        </div>
+        <div class="shield"><div><svg class="ico"><use href="#i-shield"/></svg></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq">
+    <div class="wrap" style="max-width:840px">
+      <div class="head rv"><span class="kicker">FAQ</span><h2>Questions, answered</h2></div>
+      <details><summary>Is Pingo free?</summary><p>Yes. The free version shows small ads on a few screens. Ads are never shown on Home, on your list of payments, on payment screens or in notifications.</p></details>
+      <details><summary>Does Pingo move money or log in to my bank?</summary><p>No. Pingo cannot send, receive or move money, and never asks for bank logins, card numbers or passwords. It only reads the alerts your bank already sends to your phone.</p></details>
+      <details><summary>Can a fake SMS mark someone as paid?</summary><p>No. Only alerts from your bank's own number or your bank's app can clear a debt, and the money must be for your name and your account. An SMS from a phone number, a chat app or a bank's name is never trusted by itself: it is kept for you to check, or ignored. One-time codes and PINs are always ignored, even when they don't say "OTP".</p></details>
+      <details><summary>Which banks work?</summary><p>Pingo works worldwide with most banks and wallets that send SMS or app notifications for payments, in dollars, pounds, euros, rupees, dirhams, rand, naira, ringgit, pesos and more. Over 50 official bank apps, like Chase, Bank of America, Monzo, Revolut, SBI YONO, CommBank, GCash and Meezan, are recognised at once. Any other bank app is asked about once. In India, bank SMS from registered senders like HDFC, ICICI or SBI work too.</p></details>
+      <details><summary>Which countries and currencies?</summary><p>Pingo works in any country. Ready-made settings cover 16: Pakistan, India, Bangladesh, the United States, Canada, the United Kingdom, the euro area, the UAE, Saudi Arabia, Brazil, Singapore, Malaysia, the Philippines, Australia, South Africa and Nigeria. Each has its currency and pay-back options like Zelle, Venmo, Interac, PayID, UPI, Pix, DuitNow, GCash or a bank transfer.</p></details>
+      <details><summary>I paid in another currency. Does it count?</summary><p>Yes. When you open the app, Pingo gets the day's exchange rates (a plain list of rates; nothing about you is sent). Each payment in another currency is converted and the rate is locked on that record, so your balance stays right. You can type what your bank really took, or set your own rate in Settings.</p></details>
+      <details><summary>Do my friends need the app?</summary><p>No. They get a normal WhatsApp or SMS message from you, with the receipt photo if you added one.</p></details>
+      <details><summary>Why does money out include my friends' part?</summary><p>So it matches your bank: the full bill left your account. When friends pay you back, their payback comes off money out, so your totals end up like you only paid your own share. Your spending by label counts only your own share from the start.</p></details>
+      <details><summary>What happens when I change phones?</summary><p>Make a backup in Pingo (More → Back up &amp; restore), keep the file safe, and restore it on the new phone with your password.</p></details>
+      <details><summary>Is there an iPhone version?</summary><p>Not yet. Pingo is on Android first.</p></details>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <div class="cta rv">
+        <h2>Stop guessing who owes what</h2>
+        <p>Free on Google Play. Set up in a minute. Your records stay yours.</p>
+        <a class="btn btn-white btn-play" href="https://play.google.com/store/apps/details?id=app.pingo.money"><svg class="ico"><use href="#i-play"/></svg><span><small>Get it on</small>Google Play</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/icon-256.png" alt="" width="38" height="38">Pingo</a>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of use</a>
+      <a href="delete-data.html">Delete your data</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <span class="right">© 2026 Qasim Sultani</span>
+  </div>
+  <!-- Label pictures: Microsoft Fluent Emoji, MIT licence. See assets/labels/LICENSE.txt -->
+</footer>
+<script src="assets/home.js" defer></script>
+</body>
+</html>
