@@ -14,6 +14,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script src="assets/theme.js"></script>
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/motion.css">
 </head>
 <body>
 <!-- Icons (Lucide, the same set the app uses) -->
@@ -615,27 +616,170 @@
 
   <!-- ============ EVERYTHING ELSE ============ -->
   <section id="more">
+    <div class="more-float" aria-hidden="true">
+      <img src="assets/labels/food.svg" alt="" style="--x:4%;--y:6%;--s:1.1;--d:0s" data-speed="0.12">
+      <img src="assets/labels/travel.svg" alt="" style="--x:92%;--y:10%;--s:1.3;--d:-3s" data-speed="0.2">
+      <img src="assets/labels/gifts.svg" alt="" style="--x:2%;--y:48%;--s:.9;--d:-5s" data-speed="0.08">
+      <img src="assets/labels/salary.svg" alt="" style="--x:95%;--y:52%;--s:1;--d:-1s" data-speed="0.16">
+      <img src="assets/labels/shopping.svg" alt="" style="--x:6%;--y:88%;--s:1.2;--d:-7s" data-speed="0.22">
+      <img src="assets/labels/savings.svg" alt="" style="--x:90%;--y:90%;--s:.95;--d:-4s" data-speed="0.1">
+      <img src="assets/labels/fuel.svg" alt="" style="--x:48%;--y:2%;--s:.8;--d:-2s" data-speed="0.14">
+    </div>
     <div class="wrap">
       <div class="head rv">
         <span class="kicker">And there's more</span>
-        <h2>Small things that make a big difference</h2>
+        <h2 class="split">Small things that make a <span class="grad-text">big difference</span></h2>
       </div>
-      <div class="grid">
-        <article class="gcard rv"><span class="lab c-travel"><img src="assets/labels/travel.svg" alt=""></span><h3>Groups and trips</h3><p>Make a group for a trip or a shared flat. Pingo works out the fewest payments to settle everyone up.</p></article>
-        <article class="gcard rv d1"><span class="lab c-family"><img src="assets/labels/family.svg" alt=""></span><h3>Who it was for, at a glance</h3><p>Every record shows a small mark: you, or the friend's initials. Shared payments say "Me + Mike".</p></article>
-        <article class="gcard rv d2"><span class="lab c-refund"><img src="assets/labels/refund.svg" alt=""></span><h3>Receipt photos</h3><p>Add a photo to any payment, money in or money you lent. Hidden photo details like location are removed.</p></article>
-        <article class="gcard rv"><span class="lab c-entertainment"><svg class="ico"><use href="#i-file"/></svg></span><h3>PDF statements</h3><p>Send a friend a clean statement of what they owe, or make your own monthly statement.</p></article>
-        <article class="gcard rv d1"><span class="lab c-school"><svg class="ico"><use href="#i-chart"/></svg></span><h3>CSV export</h3><p>Export a month or a whole year to open in Excel or Google Sheets.</p></article>
-        <article class="gcard rv d2"><span class="lab c-payback"><img src="assets/labels/payback.svg" alt=""></span><h3>Money you lend</h3><p>Lent cash by hand? Add it to a friend's page and track every payback, cash or bank.</p></article>
-        <article class="gcard rv"><span class="lab c-gifts"><img src="assets/labels/gifts.svg" alt=""></span><h3>Your own labels</h3><p>Use the built-in labels or make your own with an emoji. Pingo remembers them per shop.</p></article>
-        <article class="gcard rv d1"><span class="lab c-transport"><svg class="ico"><use href="#i-card"/></svg></span><h3>Cards and accounts</h3><p>Keep each card and bank account apart, and filter Records by any of them.</p></article>
-        <article class="gcard rv d2"><span class="lab c-haircut"><svg class="ico"><use href="#i-search"/></svg></span><h3>Search everything</h3><p>Find any payment by shop, friend, note, label or amount in seconds.</p></article>
-        <article class="gcard rv"><span class="lab c-mobile"><img src="assets/labels/mobile.svg" alt=""></span><h3>Home screen widget</h3><p>See what friends owe you without opening the app. The amount stays hidden unless you turn it on.</p></article>
-        <article class="gcard rv d1"><span class="lab c-health"><svg class="ico"><use href="#i-lock"/></svg></span><h3>Fingerprint lock</h3><p>Lock Pingo with your fingerprint or face. Screenshots and previews are blocked by default.</p></article>
-        <article class="gcard rv d2"><span class="lab c-fuel"><svg class="ico"><use href="#i-moon"/></svg></span><h3>Light and dark</h3><p>A calm light look and a soft dark one. Pingo follows your phone or your choice, just like this page.</p></article>
-        <article class="gcard rv"><span class="lab c-insurance"><svg class="ico"><use href="#i-shield"/></svg></span><h3>Safe from fake alerts</h3><p>A fake "money received" SMS can never mark a friend as paid. Only your bank's own number or app counts.</p></article>
-        <article class="gcard rv d1"><span class="lab c-bills"><svg class="ico"><use href="#i-lock"/></svg></span><h3>OTPs stay private</h3><p>One-time codes and PINs are ignored and never kept, even when the message doesn't say "OTP".</p></article>
-        <article class="gcard rv d2"><span class="lab c-salary"><svg class="ico"><use href="#i-bellring"/></svg></span><h3>Payday reminder</h3><p>On payday and the day before your card bill, Pingo reminds you who still owes you, so you can collect.</p></article>
+      <div class="bento">
+
+        <article class="gcard rv wide alive">
+          <div class="gtext">
+            <span class="lab c-travel"><img src="assets/labels/travel.svg" alt=""></span>
+            <h3>Groups and trips</h3>
+            <p>Make a group for a trip or a shared flat. Pingo works out the fewest payments to settle everyone up.</p>
+          </div>
+          <div class="viz viz-settle" aria-hidden="true">
+            <svg viewBox="0 0 240 150">
+              <path class="flow f1" d="M52 36 C 110 30, 150 50, 182 72"/>
+              <path class="flow f2" d="M52 116 C 110 122, 150 100, 182 80"/>
+              <path class="flow f3" d="M60 52 C 62 70, 62 82, 60 100"/>
+            </svg>
+            <span class="node n-a">AN</span>
+            <span class="node n-s">SA</span>
+            <span class="node n-me">Me</span>
+            <i class="coin c1"></i><i class="coin c2"></i>
+            <span class="amt a1">$24.00</span>
+            <span class="amt a2">$18.50</span>
+            <span class="done"><svg class="ico"><use href="#i-check"/></svg>All settled</span>
+          </div>
+        </article>
+
+        <article class="gcard rv tall alive">
+          <div class="gtext">
+            <span class="lab c-refund"><img src="assets/labels/refund.svg" alt=""></span>
+            <h3>Receipt photos</h3>
+            <p>Add a photo to any payment, money in or money you lent. Hidden photo details like location are removed.</p>
+          </div>
+          <div class="viz viz-receipt" aria-hidden="true">
+            <div class="snap">
+              <div class="paper"><b>OLIVE GARDEN</b><i></i><i></i><i class="s"></i><i></i><em>TOTAL $60.00</em></div>
+            </div>
+            <span class="geo"><svg viewBox="0 0 24 24" class="ico"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/><path d="M3 3l18 18"/></svg>Location removed</span>
+          </div>
+        </article>
+
+        <article class="gcard rv">
+          <span class="lab c-family"><img src="assets/labels/family.svg" alt=""></span>
+          <h3>Who it was for, at a glance</h3>
+          <p>Every record shows a small mark: you, or the friend's initials. Shared payments say "Me + Mike".</p>
+        </article>
+
+        <article class="gcard rv wide alive">
+          <div class="gtext">
+            <span class="lab c-haircut"><svg class="ico"><use href="#i-search"/></svg></span>
+            <h3>Search everything</h3>
+            <p>Find any payment by shop, friend, note, label or amount in seconds.</p>
+          </div>
+          <div class="viz viz-search" aria-hidden="true">
+            <div class="sbox"><svg class="ico"><use href="#i-search"/></svg><span id="sq"></span><i class="caret"></i></div>
+            <div class="srow" data-k="shell fuel"><span class="lab c-fuel"><img src="assets/labels/fuel.svg" alt=""></span><b>Shell</b><em>-$45.20</em></div>
+            <div class="srow" data-k="mike food"><span class="lab c-food"><img src="assets/labels/food.svg" alt=""></span><b>Pizza with Mike</b><em>-$42.10</em></div>
+            <div class="srow" data-k="groceries"><span class="lab c-groceries"><img src="assets/labels/groceries.svg" alt=""></span><b>Groceries</b><em>-$86.30</em></div>
+          </div>
+        </article>
+
+        <article class="gcard rv">
+          <span class="lab c-entertainment"><svg class="ico"><use href="#i-file"/></svg></span>
+          <h3>PDF statements</h3>
+          <p>Send a friend a clean statement of what they owe, or make your own monthly statement.</p>
+        </article>
+
+        <article class="gcard rv tall alive">
+          <div class="gtext">
+            <span class="lab c-mobile"><img src="assets/labels/mobile.svg" alt=""></span>
+            <h3>Home screen widget</h3>
+            <p>See what friends owe you without opening the app. The amount stays hidden unless you turn it on.</p>
+          </div>
+          <div class="viz viz-widget" aria-hidden="true">
+            <div class="wdg">
+              <div class="wtop"><img src="assets/icon-256.png" alt=""><span>Friends owe you</span><svg class="ico eye"><use href="#i-eye"/></svg></div>
+              <div class="wamt">$128.50</div>
+              <div class="wrow"><i>MI</i>Mike<b>$42.10</b></div>
+              <div class="wrow"><i>SA</i>Sara<b>$18.00</b></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="gcard rv">
+          <span class="lab c-school"><svg class="ico"><use href="#i-chart"/></svg></span>
+          <h3>CSV export</h3>
+          <p>Export a month or a whole year to open in Excel or Google Sheets.</p>
+        </article>
+
+        <article class="gcard rv">
+          <span class="lab c-payback"><img src="assets/labels/payback.svg" alt=""></span>
+          <h3>Money you lend</h3>
+          <p>Lent cash by hand? Add it to a friend's page and track every payback, cash or bank.</p>
+        </article>
+
+        <article class="gcard rv">
+          <span class="lab c-gifts"><img src="assets/labels/gifts.svg" alt=""></span>
+          <h3>Your own labels</h3>
+          <p>Use the built-in labels or make your own with an emoji. Pingo remembers them per shop.</p>
+        </article>
+
+        <article class="gcard rv wide alive">
+          <div class="gtext">
+            <span class="lab c-fuel"><svg class="ico"><use href="#i-moon"/></svg></span>
+            <h3>Light and dark</h3>
+            <p>A calm light look and a soft dark one. Pingo follows your phone or your choice, just like this page.</p>
+          </div>
+          <div class="viz viz-theme" aria-hidden="true">
+            <div class="tcard t-light"><small>MONEY LEFT</small><b>$2,486.40</b><span class="bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:85%"></i><i style="--h:60%"></i></span></div>
+            <div class="tcard t-dark"><small>MONEY LEFT</small><b>$2,486.40</b><span class="bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:85%"></i><i style="--h:60%"></i></span></div>
+            <span class="tline"><svg class="ico"><use href="#i-sun"/></svg></span>
+          </div>
+        </article>
+
+        <article class="gcard rv">
+          <span class="lab c-transport"><svg class="ico"><use href="#i-card"/></svg></span>
+          <h3>Cards and accounts</h3>
+          <p>Keep each card and bank account apart, and filter Records by any of them.</p>
+        </article>
+
+        <article class="gcard rv alive">
+          <div class="viz viz-finger" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="fp">
+              <path d="M18 26a14 14 0 0 1 28 0v6"/>
+              <path d="M24 44c2-4 3-8 3-14a5 5 0 0 1 10 0c0 8-2 15-6 21"/>
+              <path d="M12 38c1-3 1-7 1-12a19 19 0 0 1 38 0c0 4 0 8-1 12"/>
+              <path d="M32 30c0 9-2 17-7 24"/>
+              <path d="M42 34c0 7-1 13-4 19"/>
+            </svg>
+            <i class="scan"></i>
+            <span class="ok"><svg class="ico"><use href="#i-check"/></svg></span>
+          </div>
+          <h3>Fingerprint lock</h3>
+          <p>Lock Pingo with your fingerprint or face. Screenshots and previews are blocked by default.</p>
+        </article>
+
+        <article class="gcard rv">
+          <span class="lab c-insurance"><svg class="ico"><use href="#i-shield"/></svg></span>
+          <h3>Safe from fake alerts</h3>
+          <p>A fake "money received" SMS can never mark a friend as paid. Only your bank's own number or app counts.</p>
+        </article>
+
+        <article class="gcard rv">
+          <span class="lab c-bills"><svg class="ico"><use href="#i-lock"/></svg></span>
+          <h3>OTPs stay private</h3>
+          <p>One-time codes and PINs are ignored and never kept, even when the message doesn't say "OTP".</p>
+        </article>
+
+        <article class="gcard rv">
+          <span class="lab c-salary"><svg class="ico"><use href="#i-bellring"/></svg></span>
+          <h3>Payday reminder</h3>
+          <p>On payday and the day before your card bill, Pingo reminds you who still owes you, so you can collect.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -646,7 +790,7 @@
       <div class="nightblock rv">
         <div>
           <span class="kicker">Private by design</span>
-          <h2>Your money stays on your phone</h2>
+          <h2 class="split">Your money stays on your phone</h2>
           <p>Pingo has no server of its own. Your records never leave your phone unless you share them yourself.</p>
           <ul class="ticks">
             <li><span class="tk"><svg class="ico"><use href="#i-check"/></svg></span><span>Nothing to sign up for: open it and start. No email or phone number asked.</span></li>
@@ -657,7 +801,15 @@
           </ul>
           <p style="margin-top:24px"><a class="btn btn-white" href="privacy.html">Read the privacy policy</a></p>
         </div>
-        <div class="shield"><div><svg class="ico"><use href="#i-shield"/></svg></div></div>
+        <div class="shield" aria-hidden="true">
+          <i class="pulse"></i><i class="pulse p2"></i><i class="pulse p3"></i>
+          <div class="orbit">
+            <span class="ob o1"><svg class="ico"><use href="#i-lock"/></svg></span>
+            <span class="ob o2"><svg class="ico"><use href="#i-eye"/></svg></span>
+            <span class="ob o3"><svg class="ico"><use href="#i-check"/></svg></span>
+          </div>
+          <div class="core"><svg class="ico"><use href="#i-shield"/></svg></div>
+        </div>
       </div>
     </div>
   </section>
@@ -665,26 +817,32 @@
   <!-- ============ FAQ ============ -->
   <section id="faq">
     <div class="wrap" style="max-width:840px">
-      <div class="head rv"><span class="kicker">FAQ</span><h2>Questions, answered</h2></div>
-      <details><summary>Is Pingo free?</summary><p>Yes. The free version shows small ads on a few screens. Ads are never shown on Home, on your list of payments, on payment screens or in notifications.</p></details>
-      <details><summary>Does Pingo move money or log in to my bank?</summary><p>No. Pingo cannot send, receive or move money, and never asks for bank logins, card numbers or passwords. It only reads the alerts your bank already sends to your phone.</p></details>
-      <details><summary>Can a fake SMS mark someone as paid?</summary><p>No. Only alerts from your bank's own number or your bank's app can clear a debt, and the money must be for your name and your account. An SMS from a phone number, a chat app or a bank's name is never trusted by itself: it is kept for you to check, or ignored. One-time codes and PINs are always ignored, even when they don't say "OTP".</p></details>
-      <details><summary>Which banks work?</summary><p>Pingo works worldwide with most banks and wallets that send SMS or app notifications for payments, in dollars, pounds, euros, rupees, dirhams, rand, naira, ringgit, pesos and more. Over 50 official bank apps, like Chase, Bank of America, Monzo, Revolut, SBI YONO, CommBank, GCash and Meezan, are recognised at once. Any other bank app is asked about once. In India, bank SMS from registered senders like HDFC, ICICI or SBI work too.</p></details>
-      <details><summary>Which countries and currencies?</summary><p>Pingo works in any country. Ready-made settings cover 16: Pakistan, India, Bangladesh, the United States, Canada, the United Kingdom, the euro area, the UAE, Saudi Arabia, Brazil, Singapore, Malaysia, the Philippines, Australia, South Africa and Nigeria. Each has its currency and pay-back options like Zelle, Venmo, Interac, PayID, UPI, Pix, DuitNow, GCash or a bank transfer.</p></details>
-      <details><summary>I paid in another currency. Does it count?</summary><p>Yes. When you open the app, Pingo gets the day's exchange rates (a plain list of rates; nothing about you is sent). Each payment in another currency is converted and the rate is locked on that record, so your balance stays right. You can type what your bank really took, or set your own rate in Settings.</p></details>
-      <details><summary>Do my friends need the app?</summary><p>No. They get a normal WhatsApp or SMS message from you, with the receipt photo if you added one.</p></details>
-      <details><summary>Why does money out include my friends' part?</summary><p>So it matches your bank: the full bill left your account. When friends pay you back, their payback comes off money out, so your totals end up like you only paid your own share. Your spending by label counts only your own share from the start.</p></details>
-      <details><summary>What happens when I change phones?</summary><p>Make a backup in Pingo (More → Back up &amp; restore), keep the file safe, and restore it on the new phone with your password.</p></details>
-      <details><summary>Is there an iPhone version?</summary><p>Not yet. Pingo is on Android first.</p></details>
+      <div class="head rv"><span class="kicker">FAQ</span><h2 class="split">Questions, answered</h2></div>
+      <details><summary>Is Pingo free?</summary><p>Yes, with small ads on a few screens. Never on Home, your payments or notifications.</p></details>
+      <details><summary>Does Pingo move money or log in to my bank?</summary><p>No. It only reads the payment alerts your bank already sends. No bank logins, card numbers or passwords.</p></details>
+      <details><summary>Can a fake SMS mark someone as paid?</summary><p>No. Only your bank's own number or app can clear a debt. One-time codes and PINs are always ignored.</p></details>
+      <details><summary>Which banks and countries work?</summary><p>Most banks and wallets that send payment alerts, in any country and currency. 50+ bank apps are recognised at once.</p></details>
+      <details><summary>Do my friends need the app?</summary><p>No. They get a normal WhatsApp or SMS message from you.</p></details>
+      <details><summary>What if I change phones?</summary><p>Back up in More → Back up &amp; restore, then restore it on the new phone with your password.</p></details>
     </div>
   </section>
 
   <section style="padding-top:10px">
     <div class="wrap">
       <div class="cta rv">
-        <h2>Stop guessing who owes what</h2>
+        <div class="cta-float" aria-hidden="true">
+          <img src="assets/labels/food.svg" alt="" style="--x:7%;--y:18%;--r:-12deg;--d:0s;--z:1.2">
+          <img src="assets/labels/travel.svg" alt="" style="--x:16%;--y:70%;--r:10deg;--d:-2s;--z:.8">
+          <img src="assets/labels/gifts.svg" alt="" style="--x:85%;--y:16%;--r:14deg;--d:-4s;--z:1.4">
+          <img src="assets/labels/salary.svg" alt="" style="--x:91%;--y:66%;--r:-8deg;--d:-1s;--z:1">
+          <img src="assets/labels/shopping.svg" alt="" style="--x:28%;--y:8%;--r:6deg;--d:-3s;--z:.6">
+          <img src="assets/labels/savings.svg" alt="" style="--x:72%;--y:84%;--r:-14deg;--d:-5s;--z:.7">
+          <img src="assets/labels/fuel.svg" alt="" style="--x:4%;--y:88%;--r:8deg;--d:-6s;--z:.9">
+          <img src="assets/labels/home.svg" alt="" style="--x:70%;--y:6%;--r:-6deg;--d:-2.5s;--z:.5">
+        </div>
+        <h2 class="split">Stop guessing who owes what</h2>
         <p>Free on Google Play. Set up in a minute. Your records stay yours.</p>
-        <a class="btn btn-white btn-play" href="https://play.google.com/store/apps/details?id=app.pingo.money"><svg class="ico"><use href="#i-play"/></svg><span><small>Get it on</small>Google Play</span></a>
+        <a class="btn btn-white btn-play pulse-btn" href="https://play.google.com/store/apps/details?id=app.pingo.money"><svg class="ico"><use href="#i-play"/></svg><span><small>Get it on</small>Google Play</span></a>
       </div>
     </div>
   </section>
@@ -704,5 +862,6 @@
   <!-- Label pictures: Microsoft Fluent Emoji, MIT licence. See assets/labels/LICENSE.txt -->
 </footer>
 <script src="assets/home.js" defer></script>
+<script src="assets/motion.js" defer></script>
 </body>
 </html>

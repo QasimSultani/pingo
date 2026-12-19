@@ -544,9 +544,10 @@ section { padding: 90px 0; position: relative; }
 .nightblock p, .nightblock li { color: rgba(255, 255, 255, .78); }
 .nightblock .ticks .tk { background: rgba(34, 197, 94, .2); color: #86EFAC; }
 .nightblock .kicker { color: #FFB25A; }
-.shield { display: grid; place-items: center; }
-.shield div { width: 190px; height: 190px; border-radius: 56px; background: var(--grad); display: grid; place-items: center; box-shadow: 0 30px 60px -20px rgba(226, 85, 122, .8); animation: bob 6s ease-in-out infinite; }
-.shield .ico { width: 90px; height: 90px; color: #fff; stroke-width: 1.6; }
+.shield { position: relative; display: grid; place-items: center; min-height: 340px; }
+.shield .core { position: relative; z-index: 2; width: 170px; height: 170px; border-radius: 52px; background: var(--grad); display: grid; place-items: center; box-shadow: 0 30px 60px -20px rgba(226, 85, 122, .8); animation: bob 6s ease-in-out infinite; overflow: hidden; }
+.shield .core::after { content: ""; position: absolute; inset: -40% -60%; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .45) 50%, transparent 60%); animation: sheen 4.5s ease-in-out infinite; }
+.shield .core .ico { width: 82px; height: 82px; color: #fff; stroke-width: 1.6; }
 
 /* FAQ */
 details { background: var(--card); border: 1px solid var(--edge); border-radius: 20px; margin-bottom: 10px; box-shadow: var(--shadow); overflow: hidden; }
